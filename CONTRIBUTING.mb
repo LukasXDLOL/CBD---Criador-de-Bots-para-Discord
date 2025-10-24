@@ -55,7 +55,7 @@ Abra uma Issue com:
 #### Preparação
 ```bash
 # Fork o repositório
-git clone https://github.com/seu-usuario/cbd-discord
+git clone https://github.com/LukasXDLOL/CBD---Criador-de-Bots-para-Discord
 cd cbd-discord
 
 # Crie uma branch
