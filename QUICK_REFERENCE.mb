@@ -1,0 +1,225 @@
+# CBD - Referência Rápida
+
+## 🎯 Sintaxe Básica
+
+```cbd
+// Comentário de linha
+
+quando_evento "parametro" {
+    acao "argumento"
+}
+```
+
+## 📋 Eventos
+
+| Evento | Descrição | Exemplo |
+|--------|-----------|---------|
+| `quando_iniciar` | Bot iniciado | `quando_iniciar { ... }` |
+| `quando_mensagem "texto"` | Mensagem recebida | `quando_mensagem "oi" { ... }` |
+| `quando_membro_entrar` | Membro entrou | `quando_membro_entrar { ... }` |
+| `quando_membro_sair` | Membro saiu | `quando_membro_sair { ... }` |
+| `quando_botao "id"` | Botão clicado | `quando_botao "btn_1" { ... }` |
+| `quando_menu "id"` | Menu selecionado | `quando_menu "menu_1" { ... }` |
+| `quando_reagir "emoji"` | Reação adicionada | `quando_reagir "⭐" { ... }` |
+| `quando_comando "nome"` | Comando slash | `quando_comando "ping" { ... }` |
+
+## 💬 Mensagens
+
+| Comando | Descrição | Exemplo |
+|---------|-----------|---------|
+| `enviar "texto"` | Envia no canal atual | `enviar "Olá!"` |
+| `enviar_geral "texto"` | Envia no primeiro canal | `enviar_geral "Anúncio"` |
+| `enviar_privado "texto"` | Envia DM | `enviar_privado "Oi"` |
+| `responder "texto"` | Responde mensagem | `responder "Pong!"` |
+| `editar "texto"` | Edita última mensagem | `editar "Editado"` |
+| `deletar` | Deleta mensagem | `deletar` |
+| `reagir "emoji"` | Adiciona reação | `reagir "👍"` |
+
+## ⏱️ Tempo
+
+```cbd
+esperar 2s    // 2 segundos
+esperar 5m    // 5 minutos  
+esperar 1h    // 1 hora
+esperar 500ms // 500 milissegundos
+```
+
+## 🎨 Embeds
+
+```cbd
+criar_embed "Título" "Descrição" "#ff0000"
+adicionar_campo "Nome" "Valor" "true"
+enviar ""
+```
+
+## 🔘 Botões
+
+```cbd
+criar_botao "Label" "id" "Estilo" "Emoji"
+enviar ""
+```
+
+**Estilos**: `Primary`, `Secondary`, `Success`, `Danger`, `Link`
+
+## 📋 Menus
+
+```cbd
+criar_menu "id" "Placeholder" ["Opção 1", "Opção 2"]
+enviar ""
+```
+
+## 🏗️ Canais
+
+| Comando | Descrição |
+|---------|-----------|
+| `criar_canal "nome"` | Cria canal de texto |
+| `deletar_canal "nome"` | Deleta canal |
+| `criar_categoria "nome"` | Cria categoria |
+| `criar_canal_voz "nome" "limite"` | Cria canal de voz |
+| `renomear_canal "nome"` | Renomeia canal |
+| `definir_topico "tópico"` | Define tópico |
+| `definir_slowmode segundos` | Define slowmode |
+
+## 👥 Cargos
+
+| Comando | Descrição |
+|---------|-----------|
+| `criar_cargo "nome" "cor"` | Cria cargo |
+| `dar_cargo "nome"` | Adiciona cargo ao usuário |
+| `remover_cargo "nome"` | Remove cargo do usuário |
+
+## 🛡️ Moderação
+
+| Comando | Descrição |
+|---------|-----------|
+| `banir "motivo" dias` | Bane usuário |
+| `expulsar "motivo"` | Expulsa usuário |
+| `timeout "tempo" "motivo"` | Timeout no usuário |
+| `mudar_nickname "nome"` | Muda nickname |
+
+## 💾 Armazenamento
+
+| Comando | Descrição |
+|---------|-----------|
+| `salvar "chave" "valor"` | Salva dados |
+| `carregar "chave"` | Carrega dados |
+| `deletar_dado "chave"` | Deleta dados |
+
+## 🔢 Variáveis
+
+```cbd
+definir nome = "João"
+definir idade = 25
+definir ativo = true
+```
+
+## 🔀 Controle de Fluxo
+
+### Condicional
+```cbd
+se idade > 18 {
+    enviar "Maior de idade"
+} senao {
+    enviar "Menor de idade"
+}
+```
+
+### Loop
+```cbd
+definir i = 0
+enquanto i < 5 {
+    enviar "Contagem: {i}"
+    definir i = i + 1
+    esperar 1s
+}
+```
+
+## 🏷️ Placeholders
+
+| Placeholder | Descrição |
+|-------------|-----------|
+| `{usuario}` | Nome do usuário |
+| `{usuario_id}` | ID do usuário |
+| `{usuario_mencao}` | @usuário |
+| `{canal}` | Nome do canal |
+| `{canal_id}` | ID do canal |
+| `{canal_mencao}` | #canal |
+| `{servidor}` | Nome do servidor |
+| `{servidor_id}` | ID do servidor |
+| `{membros}` | Número de membros |
+| `{mensagem}` | Conteúdo da mensagem |
+
+## 🎯 Exemplo Mínimo
+
+```cbd
+quando_iniciar {
+    enviar_geral "Bot online!"
+}
+
+quando_mensagem "ping" {
+    enviar "Pong!"
+}
+```
+
+## 🚀 Executar
+
+```bash
+# Básico
+cbd meubot.bot
+
+# Com token
+cbd meubot.bot --token TOKEN
+
+# Verbose
+cbd meubot.bot --verbose
+
+# Com JSON Store
+cbd meubot.bot --json-store
+```
+
+## 🔧 Configuração
+
+### .env
+```env
+DISCORD_TOKEN=seu_token_aqui
+```
+
+### package.json
+```json
+{
+  "scripts": {
+    "start": "node src/cli.js meubot.bot"
+  }
+}
+```
+
+## ⚠️ Dicas
+
+- ✅ Sempre feche blocos `{ }`
+- ✅ Use aspas em strings `"texto"`
+- ✅ Comentários com `//`
+- ✅ Placeholders com `{nome}`
+- ✅ Evite loops infinitos
+- ❌ Não esqueça o token
+- ❌ Não compartilhe tokens
+- ❌ Não abuse de rate limits
+
+## 🐛 Debug
+
+```bash
+# Modo verbose
+cbd bot.bot --verbose
+
+# Ver erros detalhados
+node src/cli.js bot.bot -v
+```
+
+## 📚 Recursos
+
+- Discord.js: https://discord.js.org
+- Discord Developer Portal: https://discord.com/developers
+- CBD GitHub: [seu-repositório]
+
+---
+
+**CBD v1.0** - Documentação Rápida

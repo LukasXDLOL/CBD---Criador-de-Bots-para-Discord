@@ -1,0 +1,2471 @@
+# 📚 CBD - Todos os Comandos do Discord.js Traduzidos
+
+Este documento lista TODOS os comandos possíveis do Discord.js traduzidos para a sintaxe CBD.
+
+## 📋 ÍNDICE
+- [Mensagens](#-mensagens)
+- [Embeds](#-embeds)
+- [Componentes](#-componentes)
+- [Canais](#-canais)
+- [Cargos](#-cargos)
+- [Membros](#-membros)
+- [Moderação](#-moderação)
+- [Servidor](#-servidor)
+- [Permissões](#-permissões)
+- [Voz](#-voz)
+- [Threads](#-threads)
+- [Eventos Programados](#-eventos-programados)
+- [Stickers e Emojis](#-stickers-e-emojis)
+- [Webhooks](#-webhooks)
+- [Convites](#-convites)
+- [Integrações](#-integrações)
+- [Slash Commands](#-slash-commands)
+- [Automod](#-automod)
+- [Estágios](#-estágios)
+- [Banners e Avatares](#-banners-e-avatares)
+
+---
+
+## 📨 MENSAGENS
+
+### Enviar Mensagens
+
+```cbd
+// Enviar mensagem simples
+enviar "Texto da mensagem"
+
+// Enviar com menções
+enviar_com_mencoes "Olá @everyone!" "permitir"
+
+// Enviar sem notificação
+enviar_silencioso "Mensagem silenciosa"
+
+// Enviar mensagem temporária (ephemeral)
+enviar_efemero "Só você vê esta mensagem"
+
+// Enviar mensagem de sistema
+enviar_sistema "Mensagem do sistema"
+
+// Enviar com TTS (Text-to-Speech)
+enviar_tts "Texto falado"
+
+// Enviar em canal específico
+enviar_em_canal "id_canal" "Mensagem"
+
+// Enviar em thread
+enviar_em_thread "id_thread" "Mensagem"
+
+// Enviar crosspost (anúncios)
+enviar_anuncio "Mensagem de anúncio"
+
+// Publicar crosspost
+publicar_mensagem
+
+// Enviar múltiplas mensagens
+enviar_multiplas ["Msg 1", "Msg 2", "Msg 3"]
+```
+
+### Editar Mensagens
+
+```cbd
+// Editar última mensagem
+editar "Novo texto"
+
+// Editar mensagem específica
+editar_mensagem "id_mensagem" "Novo texto"
+
+// Editar embed
+editar_embed "Novo título" "Nova descrição"
+
+// Limpar conteúdo
+limpar_conteudo
+
+// Suprimir embeds
+suprimir_embeds
+
+// Remover anexos
+remover_anexos
+
+// Editar componentes
+editar_componentes
+```
+
+### Deletar Mensagens
+
+```cbd
+// Deletar mensagem atual
+deletar
+
+// Deletar mensagem específica
+deletar_mensagem "id_mensagem"
+
+// Deletar múltiplas mensagens (bulk delete)
+deletar_multiplas 50
+
+// Deletar mensagens antigas
+deletar_mensagens_ate "2023-01-01"
+
+// Limpar canal
+limpar_canal
+
+// Deletar mensagens de um usuário
+deletar_mensagens_de "id_usuario" 10
+
+// Deletar mensagens com filtro
+deletar_se_contem "spam"
+
+// Deletar bots
+deletar_mensagens_bot 20
+```
+
+### Buscar Mensagens
+
+```cbd
+// Buscar mensagem por ID
+buscar_mensagem "id_mensagem"
+
+// Buscar últimas mensagens
+buscar_ultimas_mensagens 50
+
+// Buscar mensagens antes de ID
+buscar_mensagens_antes "id_mensagem" 50
+
+// Buscar mensagens depois de ID
+buscar_mensagens_depois "id_mensagem" 50
+
+// Buscar ao redor de ID
+buscar_mensagens_ao_redor "id_mensagem" 50
+
+// Buscar mensagens fixadas
+buscar_mensagens_fixadas
+```
+
+### Reações
+
+```cbd
+// Adicionar reação
+reagir "👍"
+reagir "nome_emoji"
+reagir "<:nome:id_emoji>"
+
+// Remover reação
+remover_reacao "👍"
+
+// Remover reação de usuário
+remover_reacao_de "id_usuario" "👍"
+
+// Remover todas reações
+remover_todas_reacoes
+
+// Remover reações de um emoji
+remover_emoji_reacoes "👍"
+
+// Listar usuários que reagiram
+listar_usuarios_reacao "👍"
+
+// Contar reações
+contar_reacoes "👍"
+
+// Reagir com múltiplos emojis
+reagir_multiplos ["👍", "❤️", "🎉"]
+```
+
+### Anexos e Arquivos
+
+```cbd
+// Enviar arquivo
+enviar_arquivo "caminho/arquivo.png"
+
+// Enviar múltiplos arquivos
+enviar_arquivos ["img1.png", "img2.jpg"]
+
+// Enviar arquivo com nome
+enviar_arquivo_como "arquivo.pdf" "documento.pdf"
+
+// Enviar imagem
+enviar_imagem "url_imagem"
+
+// Enviar vídeo
+enviar_video "url_video"
+
+// Enviar áudio
+enviar_audio "arquivo.mp3"
+
+// Enviar spoiler
+enviar_spoiler "SPOILER_arquivo.png"
+
+// Baixar anexo
+baixar_anexo "id_anexo" "destino"
+```
+
+### Fixar Mensagens
+
+```cbd
+// Fixar mensagem
+fixar_mensagem
+
+// Fixar mensagem específica
+fixar_mensagem_id "id_mensagem"
+
+// Desafixar mensagem
+desafixar_mensagem
+
+// Desafixar todas
+desafixar_todas
+
+// Listar mensagens fixadas
+listar_mensagens_fixadas
+```
+
+---
+
+## 🎨 EMBEDS
+
+### Criar Embed
+
+```cbd
+// Embed básico
+criar_embed "Título" "Descrição" "#ff0000"
+
+// Embed completo
+criar_embed_completo {
+    titulo: "Título"
+    descricao: "Descrição"
+    cor: "#ff0000"
+    autor: "Nome do Autor"
+    autor_icone: "url_icone"
+    autor_url: "url_link"
+    thumbnail: "url_thumbnail"
+    imagem: "url_imagem"
+    rodape: "Texto do rodapé"
+    rodape_icone: "url_icone"
+    url: "url_embed"
+    timestamp: true
+}
+
+// Definir título
+definir_titulo_embed "Título"
+
+// Definir descrição
+definir_descricao_embed "Descrição"
+
+// Definir cor
+definir_cor_embed "#ff0000"
+definir_cor_embed "Vermelho"
+definir_cor_embed 16711680
+
+// Definir URL
+definir_url_embed "https://exemplo.com"
+
+// Definir timestamp
+definir_timestamp_embed
+definir_timestamp_embed "2025-01-01"
+```
+
+### Autor do Embed
+
+```cbd
+// Definir autor
+definir_autor_embed "Nome" "url_icone" "url_link"
+
+// Apenas nome
+definir_autor_embed "Nome"
+
+// Nome e ícone
+definir_autor_icone "Nome" "url_icone"
+```
+
+### Campos do Embed
+
+```cbd
+// Adicionar campo
+adicionar_campo "Nome" "Valor" "true"
+
+// Adicionar campo em linha
+adicionar_campo_inline "Nome" "Valor"
+
+// Adicionar campo sem linha
+adicionar_campo_bloco "Nome" "Valor"
+
+// Adicionar múltiplos campos
+adicionar_campos [
+    {nome: "Campo 1", valor: "Valor 1", inline: true},
+    {nome: "Campo 2", valor: "Valor 2", inline: true}
+]
+
+// Adicionar campo em posição
+adicionar_campo_posicao 0 "Nome" "Valor"
+
+// Remover campo
+remover_campo 0
+
+// Limpar campos
+limpar_campos_embed
+```
+
+### Imagens do Embed
+
+```cbd
+// Definir imagem principal
+definir_imagem_embed "url_imagem"
+
+// Definir thumbnail
+definir_thumbnail_embed "url_thumbnail"
+
+// Definir vídeo
+definir_video_embed "url_video"
+```
+
+### Rodapé do Embed
+
+```cbd
+// Definir rodapé
+definir_rodape_embed "Texto"
+
+// Rodapé com ícone
+definir_rodape_icone "Texto" "url_icone"
+```
+
+---
+
+## 🔘 COMPONENTES
+
+### Botões
+
+```cbd
+// Botão primário
+criar_botao "Label" "custom_id" "Primary" "emoji"
+
+// Botão secundário
+criar_botao_secundario "Label" "custom_id"
+
+// Botão de sucesso
+criar_botao_sucesso "Label" "custom_id"
+
+// Botão de perigo
+criar_botao_perigo "Label" "custom_id"
+
+// Botão de link
+criar_botao_link "Label" "url"
+
+// Botão desabilitado
+criar_botao_desabilitado "Label" "custom_id"
+
+// Botão com emoji personalizado
+criar_botao_emoji "Label" "id" "<:nome:id_emoji>"
+
+// Botão premium
+criar_botao_premium "sku_id"
+```
+
+### Menus de Seleção
+
+```cbd
+// Menu de string
+criar_menu "custom_id" "Placeholder" ["Op1", "Op2", "Op3"]
+
+// Menu com opções complexas
+criar_menu_completo "id" [
+    {
+        label: "Opção 1",
+        value: "valor1",
+        description: "Descrição",
+        emoji: "👍",
+        default: true
+    }
+]
+
+// Menu de usuários
+criar_menu_usuarios "custom_id" "Selecione usuários"
+
+// Menu de cargos
+criar_menu_cargos "custom_id" "Selecione cargos"
+
+// Menu de canais
+criar_menu_canais "custom_id" "Selecione canais"
+
+// Menu de mencionáveis
+criar_menu_mencionaveis "custom_id" "Selecione"
+
+// Definir mínimo de seleções
+definir_minimo_selecoes 1
+
+// Definir máximo de seleções
+definir_maximo_selecoes 5
+
+// Menu desabilitado
+desabilitar_menu "custom_id"
+```
+
+### Modais
+
+```cbd
+// Modal básico
+criar_modal "custom_id" "Título"
+
+// Adicionar campo de texto curto
+adicionar_input_curto "id" "Label" "Placeholder"
+
+// Adicionar campo de texto longo
+adicionar_input_longo "id" "Label" "Placeholder"
+
+// Input obrigatório
+adicionar_input_obrigatorio "id" "Label"
+
+// Input opcional
+adicionar_input_opcional "id" "Label"
+
+// Input com valor padrão
+adicionar_input_valor "id" "Label" "valor_padrao"
+
+// Input com limites
+adicionar_input_limites "id" "Label" 10 100
+
+// Mostrar modal
+mostrar_modal
+
+// Responder modal
+responder_modal "Resposta"
+```
+
+### Action Rows
+
+```cbd
+// Criar linha de componentes
+criar_linha_componentes
+
+// Adicionar componente à linha
+adicionar_componente_linha
+
+// Limpar linha
+limpar_linha_componentes
+
+// Múltiplas linhas
+criar_multiplas_linhas 5
+```
+
+---
+
+## 🏗️ CANAIS
+
+### Criar Canais
+
+```cbd
+// Canal de texto
+criar_canal "nome"
+criar_canal_texto "nome" "tópico"
+
+// Canal de voz
+criar_canal_voz "nome" 10
+criar_canal_voz_bitrate "nome" 64000
+
+// Canal de anúncios
+criar_canal_anuncios "nome"
+
+// Canal de stage
+criar_canal_stage "nome"
+
+// Canal de fórum
+criar_canal_forum "nome"
+
+// Canal de mídia (forum de mídia)
+criar_canal_midia "nome"
+
+// Canal privado
+criar_canal_privado "nome"
+
+// Canal com categoria
+criar_canal_categoria "nome" "id_categoria"
+
+// Canal com posição
+criar_canal_posicao "nome" 5
+
+// Canal NSFW
+criar_canal_nsfw "nome"
+
+// Canal com limite de taxa
+criar_canal_slowmode "nome" 5
+```
+
+### Modificar Canais
+
+```cbd
+// Renomear canal
+renomear_canal "novo_nome"
+
+// Definir tópico
+definir_topico "Tópico do canal"
+
+// Definir NSFW
+definir_nsfw true
+
+// Definir slowmode
+definir_slowmode 5
+remover_slowmode
+
+// Definir bitrate
+definir_bitrate 64000
+
+// Definir limite de usuários
+definir_limite_usuarios 10
+remover_limite_usuarios
+
+// Definir região de voz
+definir_regiao_voz "brazil"
+
+// Definir qualidade de vídeo
+definir_qualidade_video "auto"
+definir_qualidade_video "full"
+
+// Mover canal (posição)
+mover_canal_posicao 3
+
+// Mover para categoria
+mover_para_categoria "id_categoria"
+
+// Arquivar thread
+arquivar_thread
+desarquivar_thread
+
+// Trancar thread
+trancar_thread
+destrancar_thread
+```
+
+### Deletar Canais
+
+```cbd
+// Deletar canal atual
+deletar_canal
+
+// Deletar canal específico
+deletar_canal_id "id_canal"
+
+// Deletar categoria e canais
+deletar_categoria "id_categoria"
+
+// Deletar canais vazios
+deletar_canais_vazios
+
+// Deletar canais inativos
+deletar_canais_inativos 30
+```
+
+### Categorias
+
+```cbd
+// Criar categoria
+criar_categoria "nome"
+
+// Definir categoria
+definir_categoria "id_categoria"
+
+// Remover de categoria
+remover_categoria
+
+// Sincronizar permissões
+sincronizar_permissoes_categoria
+
+// Listar canais da categoria
+listar_canais_categoria "id_categoria"
+```
+
+### Webhooks
+
+```cbd
+// Criar webhook
+criar_webhook "nome"
+criar_webhook_avatar "nome" "url_avatar"
+
+// Editar webhook
+editar_webhook "novo_nome"
+
+// Deletar webhook
+deletar_webhook "id_webhook"
+
+// Enviar via webhook
+enviar_webhook "id" "token" "Mensagem"
+
+// Executar webhook
+executar_webhook "url" {
+    content: "Mensagem",
+    username: "Nome",
+    avatar_url: "url"
+}
+```
+
+### Convites do Canal
+
+```cbd
+// Criar convite
+criar_convite
+criar_convite_temporario 86400 10
+
+// Convite permanente
+criar_convite_permanente
+
+// Convite único
+criar_convite_unico
+
+// Listar convites
+listar_convites_canal
+
+// Deletar convite
+deletar_convite "codigo"
+```
+
+### Seguir Canal (News)
+
+```cbd
+// Seguir canal de anúncios
+seguir_canal "id_canal_destino"
+
+// Parar de seguir
+parar_seguir_canal
+```
+
+---
+
+## 👥 CARGOS
+
+### Criar Cargos
+
+```cbd
+// Cargo básico
+criar_cargo "nome"
+
+// Cargo com cor
+criar_cargo_cor "nome" "#ff0000"
+
+// Cargo hoisted (separado)
+criar_cargo_separado "nome"
+
+// Cargo mencionável
+criar_cargo_mencionavel "nome"
+
+// Cargo com ícone
+criar_cargo_icone "nome" "url_icone"
+criar_cargo_emoji "nome" "emoji"
+
+// Cargo gerenciado
+criar_cargo_bot "nome"
+
+// Cargo com permissões
+criar_cargo_permissoes "nome" ["ADMINISTRATOR", "MANAGE_GUILD"]
+
+// Cargo em posição
+criar_cargo_posicao "nome" 5
+```
+
+### Modificar Cargos
+
+```cbd
+// Renomear cargo
+renomear_cargo "id_cargo" "novo_nome"
+
+// Mudar cor
+mudar_cor_cargo "id_cargo" "#00ff00"
+
+// Definir hoisted
+definir_cargo_separado "id_cargo" true
+
+// Definir mencionável
+definir_cargo_mencionavel "id_cargo" true
+
+// Definir ícone
+definir_icone_cargo "id_cargo" "url"
+
+// Definir permissões
+definir_permissoes_cargo "id_cargo" ["BAN_MEMBERS"]
+
+// Mover posição
+mover_cargo_posicao "id_cargo" 3
+
+// Adicionar permissão
+adicionar_permissao_cargo "id_cargo" "KICK_MEMBERS"
+
+// Remover permissão
+remover_permissao_cargo "id_cargo" "KICK_MEMBERS"
+```
+
+### Dar/Remover Cargos
+
+```cbd
+// Dar cargo
+dar_cargo "nome_cargo"
+dar_cargo_id "id_usuario" "id_cargo"
+
+// Remover cargo
+remover_cargo "nome_cargo"
+remover_cargo_id "id_usuario" "id_cargo"
+
+// Dar múltiplos cargos
+dar_cargos ["cargo1", "cargo2", "cargo3"]
+
+// Remover múltiplos cargos
+remover_cargos ["cargo1", "cargo2"]
+
+// Definir cargos (substituir todos)
+definir_cargos ["cargo1", "cargo2"]
+
+// Dar cargo temporário
+dar_cargo_temporario "nome" "1h"
+
+// Dar cargo por nível
+dar_cargo_por_nivel 5 "Nível 5"
+
+// Remover todos os cargos
+remover_todos_cargos "id_usuario"
+```
+
+### Deletar Cargos
+
+```cbd
+// Deletar cargo
+deletar_cargo "id_cargo"
+
+// Deletar cargo por nome
+deletar_cargo_nome "nome"
+
+// Deletar cargos vazios
+deletar_cargos_vazios
+
+// Deletar cargos não usados
+deletar_cargos_inativos
+```
+
+---
+
+## 👤 MEMBROS
+
+### Informações de Membros
+
+```cbd
+// Buscar membro
+buscar_membro "id_usuario"
+
+// Buscar por nome
+buscar_membro_nome "nome"
+
+// Listar membros
+listar_membros
+
+// Listar membros online
+listar_membros_online
+
+// Listar membros com cargo
+listar_membros_cargo "id_cargo"
+
+// Contar membros
+contar_membros
+
+// Buscar membro com maior cargo
+buscar_membro_maior_cargo
+```
+
+### Modificar Membros
+
+```cbd
+// Mudar nickname
+mudar_nickname "novo_nick"
+mudar_nickname_membro "id_usuario" "nick"
+
+// Remover nickname
+remover_nickname
+remover_nickname_membro "id_usuario"
+
+// Mudar avatar de servidor
+mudar_avatar_servidor "url"
+
+// Mudar banner de servidor
+mudar_banner_servidor "url"
+
+// Definir timeout
+timeout "10m" "motivo"
+timeout_membro "id_usuario" "1h" "motivo"
+
+// Remover timeout
+remover_timeout
+remover_timeout_membro "id_usuario"
+
+// Desconectar de voz
+desconectar_voz "id_usuario"
+
+// Mover para canal de voz
+mover_voz "id_usuario" "id_canal"
+
+// Mutar no servidor
+mutar_servidor "id_usuario"
+desmutar_servidor "id_usuario"
+
+// Ensurdecer
+ensurdecer "id_usuario"
+desensurdecer "id_usuario"
+```
+
+---
+
+## 🛡️ MODERAÇÃO
+
+### Banir
+
+```cbd
+// Banir usuário
+banir "motivo"
+banir_usuario "id_usuario" "motivo" 7
+
+// Banir com mensagens deletadas
+banir_deletar_mensagens "id_usuario" "motivo" 7
+
+// Banir temporário
+banir_temporario "id_usuario" "7d" "motivo"
+
+// Desbanir
+desbanir "id_usuario"
+
+// Listar banimentos
+listar_banimentos
+
+// Buscar banimento
+buscar_banimento "id_usuario"
+
+// Banir múltiplos
+banir_multiplos ["id1", "id2", "id3"] "motivo"
+```
+
+### Expulsar (Kick)
+
+```cbd
+// Expulsar
+expulsar "motivo"
+expulsar_usuario "id_usuario" "motivo"
+
+// Expulsar múltiplos
+expulsar_multiplos ["id1", "id2"] "motivo"
+
+// Expulsar membros inativos
+expulsar_inativos 30
+```
+
+### Avisos (Warns)
+
+```cbd
+// Adicionar aviso
+adicionar_aviso "id_usuario" "motivo"
+
+// Remover aviso
+remover_aviso "id_usuario" "id_aviso"
+
+// Listar avisos
+listar_avisos "id_usuario"
+
+// Limpar avisos
+limpar_avisos "id_usuario"
+
+// Contar avisos
+contar_avisos "id_usuario"
+
+// Auto-punir por avisos
+auto_punir_avisos 3 "kick"
+```
+
+### Logs de Moderação
+
+```cbd
+// Registrar ação
+registrar_acao_mod "tipo" "id_usuario" "motivo"
+
+// Criar log
+criar_log_moderacao "ação" "detalhes"
+
+// Listar logs
+listar_logs_moderacao 50
+
+// Buscar logs de usuário
+buscar_logs_usuario "id_usuario"
+
+// Limpar logs antigos
+limpar_logs_antigos 90
+```
+
+---
+
+## 🏰 SERVIDOR
+
+### Informações do Servidor
+
+```cbd
+// Nome do servidor
+obter_nome_servidor
+
+// ID do servidor
+obter_id_servidor
+
+// Ícone do servidor
+obter_icone_servidor
+
+// Banner do servidor
+obter_banner_servidor
+
+// Splash do servidor
+obter_splash_servidor
+
+// Discovery splash
+obter_discovery_splash
+
+// Dono do servidor
+obter_dono_servidor
+
+// Região preferida
+obter_regiao_servidor
+
+// Nível de verificação
+obter_nivel_verificacao
+
+// Contagem de membros
+obter_contagem_membros
+
+// Contagem de canais
+obter_contagem_canais
+
+// Contagem de cargos
+obter_contagem_cargos
+
+// Data de criação
+obter_data_criacao_servidor
+
+// Boost do servidor
+obter_nivel_boost
+obter_contagem_boosts
+```
+
+### Modificar Servidor
+
+```cbd
+// Renomear servidor
+renomear_servidor "novo_nome"
+
+// Mudar ícone
+mudar_icone_servidor "url"
+
+// Mudar banner
+mudar_banner_servidor "url"
+
+// Mudar splash
+mudar_splash_servidor "url"
+
+// Definir região
+definir_regiao_servidor "brazil"
+
+// Definir verificação
+definir_verificacao "HIGH"
+
+// Definir filtro de conteúdo
+definir_filtro_conteudo "ALL_MEMBERS"
+
+// Definir notificações padrão
+definir_notificacoes_padrao "ONLY_MENTIONS"
+
+// Definir canal AFK
+definir_canal_afk "id_canal" 300
+
+// Definir canal de sistema
+definir_canal_sistema "id_canal"
+
+// Definir canal de regras
+definir_canal_regras "id_canal"
+
+// Definir canal de comunidade
+definir_canal_atualizacoes "id_canal"
+
+// Definir descrição
+definir_descricao_servidor "Descrição"
+
+// Definir idioma preferido
+definir_idioma_servidor "pt-BR"
+
+// Habilitar comunidade
+habilitar_comunidade
+
+// Desabilitar comunidade
+desabilitar_comunidade
+```
+
+### Funcionalidades do Servidor
+
+```cbd
+// Criar template
+criar_template "nome" "descrição"
+
+// Sincronizar template
+sincronizar_template "codigo"
+
+// Deletar template
+deletar_template "codigo"
+
+// Criar integração
+criar_integracao "tipo"
+
+// Remover integração
+remover_integracao "id_integracao"
+
+// Adicionar bot
+adicionar_bot "id_bot"
+
+// Remover bot
+remover_bot "id_bot"
+
+// Criar webhook de servidor
+criar_webhook_servidor "nome"
+
+// Vanity URL
+definir_vanity_url "nome"
+obter_vanity_url
+```
+
+### Boas-vindas e Onboarding
+
+```cbd
+// Definir tela de boas-vindas
+definir_tela_boas_vindas {
+    titulo: "Bem-vindo!",
+    descricao: "Seja bem-vindo ao servidor"
+}
+
+// Definir perguntas de onboarding
+adicionar_pergunta_onboarding "pergunta" ["op1", "op2"]
+
+// Definir canais de onboarding
+definir_canais_onboarding ["id1", "id2"]
+
+// Habilitar onboarding
+habilitar_onboarding
+
+// Desabilitar onboarding
+desabilitar_onboarding
+```
+
+### Widgets
+
+```cbd
+// Habilitar widget
+habilitar_widget
+
+// Desabilitar widget
+desabilitar_widget
+
+// Definir canal do widget
+definir_canal_widget "id_canal"
+
+// Obter configuração do widget
+obter_config_widget
+
+// Obter dados do widget
+obter_dados_widget
+```
+
+---
+
+## 🔐 PERMISSÕES
+
+### Permissões de Cargo
+
+```cbd
+// Verificar permissão
+verificar_permissao "ADMINISTRATOR"
+
+// Adicionar permissão
+adicionar_permissao "BAN_MEMBERS"
+
+// Remover permissão
+remover_permissao "KICK_MEMBERS"
+
+// Definir permissões
+definir_permissoes ["MANAGE_GUILD", "MANAGE_CHANNELS"]
+
+// Listar permissões
+listar_permissoes_cargo "id_cargo"
+
+// Copiar permissões
+copiar_permissoes "id_cargo_origem" "id_cargo_destino"
+```
+
+### Permissões de Canal
+
+```cbd
+// Sobrescrever permissões de membro
+sobrescrever_permissoes_membro "id_usuario" {
+    permitir: ["VIEW_CHANNEL", "SEND_MESSAGES"],
+    negar: ["ATTACH_FILES"]
+}
+
+// Sobrescrever permissões de cargo
+sobrescrever_permissoes_cargo "id_cargo" {
+    permitir: ["VIEW_CHANNEL"],
+    negar: ["SEND_MESSAGES"]
+}
+
+// Remover sobrescrita
+remover_sobrescrita_permissoes "id_alvo"
+
+// Sincronizar com categoria
+sincronizar_permissoes
+
+// Bloquear canal
+bloquear_canal "id_cargo"
+
+// Desbloquear canal
+desbloquear_canal "id_cargo"
+
+// Tornar canal privado
+tornar_canal_privado
+
+// Tornar canal público
+tornar_canal_publico
+
+// Definir permissões específicas
+definir_permissao_ver true "id_cargo"
+definir_permissao_enviar false "id_cargo"
+definir_permissao_ler_historico true "id_cargo"
+definir_permissao_adicionar_reacoes false "id_cargo"
+definir_permissao_usar_comandos true "id_cargo"
+definir_permissao_anexar_arquivos false "id_cargo"
+definir_permissao_mencionar_todos false "id_cargo"
+definir_permissao_usar_emojis_externos false "id_cargo"
+definir_permissao_conectar_voz true "id_cargo"
+definir_permissao_falar_voz true "id_cargo"
+definir_permissao_mutar_membros false "id_cargo"
+definir_permissao_ensurdecer_membros false "id_cargo"
+definir_permissao_mover_membros false "id_cargo"
+definir_permissao_usar_atividade_voz true "id_cargo"
+```
+
+### Verificar Permissões
+
+```cbd
+// Verificar se membro tem permissão
+membro_tem_permissao "id_usuario" "ADMINISTRATOR"
+
+// Verificar se cargo tem permissão
+cargo_tem_permissao "id_cargo" "BAN_MEMBERS"
+
+// Verificar permissões no canal
+tem_permissao_canal "VIEW_CHANNEL"
+
+// Verificar múltiplas permissões
+tem_todas_permissoes ["SEND_MESSAGES", "EMBED_LINKS"]
+
+// Verificar alguma permissão
+tem_alguma_permissao ["ADMINISTRATOR", "MANAGE_GUILD"]
+
+// Listar permissões faltando
+listar_permissoes_faltando ["KICK_MEMBERS", "BAN_MEMBERS"]
+```
+
+---
+
+## 🎙️ VOZ
+
+### Conectar e Desconectar
+
+```cbd
+// Conectar ao canal de voz
+conectar_voz "id_canal"
+
+// Desconectar
+desconectar_voz
+
+// Mudar de canal
+mudar_canal_voz "id_canal"
+
+// Verificar se está conectado
+esta_conectado_voz
+```
+
+### Modificar Estado de Voz
+
+```cbd
+// Mutar
+mutar_voz
+
+// Desmutar
+desmutar_voz
+
+// Ensurdecer
+ensurdecer_voz
+
+// Desensurdecer
+desensurdecer_voz
+
+// Suprimir (force mute servidor)
+suprimir_audio
+
+// Cancelar supressão
+cancelar_supressao
+
+// Pedir para falar (stage)
+pedir_para_falar
+
+// Permitir falar
+permitir_falar "id_usuario"
+
+// Silenciar no stage
+silenciar_stage "id_usuario"
+```
+
+### Configurações de Canal de Voz
+
+```cbd
+// Definir bitrate
+definir_bitrate_voz 64000
+definir_bitrate_voz_max
+
+// Definir região
+definir_regiao_voz "brazil"
+definir_regiao_voz_automatica
+
+// Definir qualidade de vídeo
+definir_qualidade_video_baixa
+definir_qualidade_video_alta
+
+// Habilitar vídeo
+habilitar_video_voz
+
+// Desabilitar vídeo
+desabilitar_video_voz
+```
+
+### Atividades de Voz
+
+```cbd
+// Iniciar atividade
+iniciar_atividade_voz "youtube" "id_canal"
+iniciar_atividade_poker "id_canal"
+iniciar_atividade_betrayal "id_canal"
+iniciar_atividade_fishing "id_canal"
+iniciar_atividade_chess "id_canal"
+iniciar_atividade_letter_league "id_canal"
+iniciar_atividade_word_snacks "id_canal"
+iniciar_atividade_sketch_heads "id_canal"
+iniciar_atividade_ocho "id_canal"
+
+// Parar atividade
+parar_atividade_voz
+
+// Listar atividades disponíveis
+listar_atividades_voz
+```
+
+---
+
+## 🧵 THREADS (TÓPICOS)
+
+### Criar Threads
+
+```cbd
+// Criar thread pública
+criar_thread "nome" 60
+
+// Criar thread privada
+criar_thread_privada "nome"
+
+// Criar thread de mensagem
+criar_thread_mensagem "id_mensagem" "nome" 60
+
+// Thread com auto-arquivo
+criar_thread_auto_arquivo "nome" 1440
+
+// Thread em fórum
+criar_post_forum "titulo" "mensagem"
+
+// Thread com tags
+criar_thread_tags "nome" ["tag1", "tag2"]
+```
+
+### Modificar Threads
+
+```cbd
+// Renomear thread
+renomear_thread "novo_nome"
+
+// Arquivar thread
+arquivar_thread
+
+// Desarquivar thread
+desarquivar_thread
+
+// Trancar thread
+trancar_thread
+
+// Destrancar thread
+destrancar_thread
+
+// Fixar thread
+fixar_thread
+
+// Desafixar thread
+desafixar_thread
+
+// Definir auto-arquivo
+definir_auto_arquivo 60
+
+// Definir slowmode
+definir_slowmode_thread 5
+
+// Adicionar tags
+adicionar_tags_thread ["tag1", "tag2"]
+
+// Remover tags
+remover_tags_thread ["tag1"]
+```
+
+### Membros de Thread
+
+```cbd
+// Adicionar membro
+adicionar_membro_thread "id_usuario"
+
+// Remover membro
+remover_membro_thread "id_usuario"
+
+// Entrar na thread
+entrar_thread
+
+// Sair da thread
+sair_thread
+
+// Listar membros
+listar_membros_thread
+
+// Verificar se é membro
+eh_membro_thread "id_usuario"
+```
+
+### Gerenciar Threads
+
+```cbd
+// Listar threads ativas
+listar_threads_ativas
+
+// Listar threads arquivadas
+listar_threads_arquivadas
+
+// Listar threads privadas
+listar_threads_privadas_arquivadas
+
+// Buscar thread
+buscar_thread "id_thread"
+
+// Deletar thread
+deletar_thread "id_thread"
+```
+
+### Fóruns
+
+```cbd
+// Criar post em fórum
+criar_post_forum "titulo" "conteudo"
+
+// Editar post
+editar_post_forum "novo_titulo"
+
+// Reagir a post
+reagir_post_forum "emoji"
+
+// Adicionar tag ao fórum
+adicionar_tag_forum "nome" "emoji"
+
+// Remover tag do fórum
+remover_tag_forum "id_tag"
+
+// Definir tags disponíveis
+definir_tags_forum ["tag1", "tag2", "tag3"]
+
+// Requerer tag
+requerer_tag_forum true
+
+// Definir layout do fórum
+definir_layout_forum "LIST"
+definir_layout_forum "GALLERY"
+
+// Ordenar posts
+ordenar_posts_forum "LATEST_ACTIVITY"
+ordenar_posts_forum "CREATION_DATE"
+```
+
+---
+
+## 📅 EVENTOS PROGRAMADOS
+
+### Criar Eventos
+
+```cbd
+// Evento externo
+criar_evento_externo "nome" "2025-12-31T20:00:00" "2025-12-31T23:00:00" "local"
+
+// Evento de voz
+criar_evento_voz "nome" "id_canal" "2025-12-31T20:00:00" "2025-12-31T23:00:00"
+
+// Evento de stage
+criar_evento_stage "nome" "id_canal" "2025-12-31T20:00:00" "2025-12-31T23:00:00"
+
+// Evento com descrição
+criar_evento_descricao "nome" "descrição" "data_inicio" "data_fim"
+
+// Evento com imagem
+criar_evento_imagem "nome" "url_imagem" "data_inicio" "data_fim"
+```
+
+### Modificar Eventos
+
+```cbd
+// Editar nome
+editar_nome_evento "id_evento" "novo_nome"
+
+// Editar descrição
+editar_descricao_evento "id_evento" "nova_descricao"
+
+// Editar data de início
+editar_inicio_evento "id_evento" "nova_data"
+
+// Editar data de fim
+editar_fim_evento "id_evento" "nova_data"
+
+// Editar local
+editar_local_evento "id_evento" "novo_local"
+
+// Editar imagem
+editar_imagem_evento "id_evento" "url"
+
+// Mudar status
+iniciar_evento "id_evento"
+finalizar_evento "id_evento"
+cancelar_evento "id_evento"
+
+// Editar privacidade
+definir_evento_privado "id_evento"
+definir_evento_publico "id_evento"
+```
+
+### Gerenciar Eventos
+
+```cbd
+// Listar eventos
+listar_eventos_servidor
+
+// Buscar evento
+buscar_evento "id_evento"
+
+// Deletar evento
+deletar_evento "id_evento"
+
+// Listar participantes
+listar_participantes_evento "id_evento"
+
+// Contar interessados
+contar_interessados_evento "id_evento"
+
+// Verificar interesse
+usuario_interessado_evento "id_usuario" "id_evento"
+```
+
+---
+
+## 🎨 STICKERS E EMOJIS
+
+### Emojis
+
+```cbd
+// Criar emoji
+criar_emoji "nome" "url_imagem"
+
+// Criar emoji animado
+criar_emoji_animado "nome" "url_gif"
+
+// Editar emoji
+editar_emoji "id_emoji" "novo_nome"
+
+// Deletar emoji
+deletar_emoji "id_emoji"
+
+// Listar emojis
+listar_emojis_servidor
+
+// Buscar emoji
+buscar_emoji "nome"
+buscar_emoji_id "id_emoji"
+
+// Usar emoji
+usar_emoji "<:nome:id>"
+usar_emoji_animado "<a:nome:id>"
+
+// Adicionar reação com emoji customizado
+reagir_emoji_customizado "<:nome:id>"
+```
+
+### Stickers
+
+```cbd
+// Criar sticker
+criar_sticker "nome" "descricao" "emoji" "arquivo"
+
+// Editar sticker
+editar_sticker "id_sticker" "novo_nome" "nova_descricao"
+
+// Deletar sticker
+deletar_sticker "id_sticker"
+
+// Listar stickers
+listar_stickers_servidor
+
+// Buscar sticker
+buscar_sticker "id_sticker"
+
+// Enviar sticker
+enviar_sticker "id_sticker"
+
+// Buscar sticker no Discord
+buscar_sticker_discord "nome"
+
+// Adicionar sticker de pack
+adicionar_sticker_pack "id_pack"
+```
+
+---
+
+## 🔗 WEBHOOKS
+
+### Criar e Gerenciar
+
+```cbd
+// Criar webhook
+criar_webhook "nome"
+
+// Criar webhook com avatar
+criar_webhook_avatar "nome" "url_avatar"
+
+// Editar webhook
+editar_webhook "id" "novo_nome"
+editar_webhook_avatar "id" "url"
+
+// Deletar webhook
+deletar_webhook "id"
+
+// Listar webhooks do canal
+listar_webhooks_canal
+
+// Listar webhooks do servidor
+listar_webhooks_servidor
+
+// Buscar webhook
+buscar_webhook "id"
+
+// Obter token
+obter_token_webhook "id"
+```
+
+### Enviar via Webhook
+
+```cbd
+// Enviar mensagem básica
+enviar_webhook "id" "token" "mensagem"
+
+// Enviar com nome personalizado
+enviar_webhook_nome "url" "mensagem" "Nome"
+
+// Enviar com avatar personalizado
+enviar_webhook_avatar "url" "mensagem" "nome" "url_avatar"
+
+// Enviar com embed
+enviar_webhook_embed "url" {embed: {...}}
+
+// Enviar com thread
+enviar_webhook_thread "url" "mensagem" "id_thread"
+
+// Enviar arquivo via webhook
+enviar_webhook_arquivo "url" "arquivo.png"
+
+// Editar mensagem de webhook
+editar_mensagem_webhook "url" "id_mensagem" "novo_texto"
+
+// Deletar mensagem de webhook
+deletar_mensagem_webhook "url" "id_mensagem"
+```
+
+---
+
+## 🎫 CONVITES
+
+### Criar Convites
+
+```cbd
+// Convite básico
+criar_convite
+
+// Convite temporário
+criar_convite_temporario 86400 10
+
+// Convite permanente
+criar_convite_permanente
+
+// Convite único
+criar_convite_unico
+
+// Convite com concessão temporária
+criar_convite_cargo_temporario "id_cargo" 86400
+
+// Convite com tela de boas-vindas
+criar_convite_boas_vindas
+
+// Convite de evento
+criar_convite_evento "id_evento"
+```
+
+### Gerenciar Convites
+
+```cbd
+// Editar convite
+editar_convite "codigo" {
+    maxAge: 86400,
+    maxUses: 10
+}
+
+// Deletar convite
+deletar_convite "codigo"
+
+// Listar convites do servidor
+listar_convites_servidor
+
+// Listar convites do canal
+listar_convites_canal
+
+// Buscar convite
+buscar_convite "codigo"
+
+// Rastrear convite usado
+rastrear_convite_usado
+
+// Limpar convites expirados
+limpar_convites_expirados
+```
+
+---
+
+## 🔌 INTEGRAÇÕES
+
+### Bots e Aplicações
+
+```cbd
+// Adicionar bot ao servidor
+adicionar_bot "id_bot"
+
+// Remover bot
+remover_bot "id_bot"
+
+// Listar bots
+listar_bots_servidor
+
+// Verificar se é bot
+eh_bot "id_usuario"
+
+// Obter informações do bot
+obter_info_bot "id_bot"
+```
+
+### Integrações de Servidor
+
+```cbd
+// Listar integrações
+listar_integracoes
+
+// Criar integração
+criar_integracao "tipo" "id"
+
+// Deletar integração
+deletar_integracao "id"
+
+// Sincronizar integração
+sincronizar_integracao "id"
+
+// Editar comportamento
+editar_comportamento_integracao "id" {
+    expireBehavior: 1,
+    expireGracePeriod: 7
+}
+```
+
+### Comandos de Aplicação
+
+```cbd
+// Criar comando global
+criar_comando_global "nome" "descricao"
+
+// Criar comando de servidor
+criar_comando_servidor "nome" "descricao"
+
+// Editar comando
+editar_comando "id" "novo_nome" "nova_descricao"
+
+// Deletar comando
+deletar_comando "id"
+
+// Listar comandos globais
+listar_comandos_globais
+
+// Listar comandos do servidor
+listar_comandos_servidor
+
+// Definir permissões de comando
+definir_permissoes_comando "id_comando" "id_cargo" true
+```
+
+---
+
+## 🛡️ AUTOMOD
+
+### Configurar AutoMod
+
+```cbd
+// Criar regra de AutoMod
+criar_regra_automod "nome" {
+    eventType: "MESSAGE_SEND",
+    triggerType: "KEYWORD",
+    keywords: ["spam", "bad_word"]
+}
+
+// Regra de spam
+criar_regra_spam "limite" "ação"
+
+// Regra de palavras bloqueadas
+criar_regra_palavras_bloqueadas ["palavra1", "palavra2"]
+
+// Regra de menções
+criar_regra_mencoes_spam 5
+
+// Regra de links
+criar_regra_bloquear_links
+
+// Regra de convites
+criar_regra_bloquear_convites
+```
+
+### Gerenciar Regras
+
+```cbd
+// Editar regra
+editar_regra_automod "id_regra" {
+    enabled: true,
+    actions: [...]
+}
+
+// Deletar regra
+deletar_regra_automod "id_regra"
+
+// Listar regras
+listar_regras_automod
+
+// Habilitar regra
+habilitar_regra_automod "id_regra"
+
+// Desabilitar regra
+desabilitar_regra_automod "id_regra"
+
+// Testar regra
+testar_regra_automod "id_regra" "mensagem_teste"
+```
+
+### Ações do AutoMod
+
+```cbd
+// Definir ação de bloqueio
+definir_acao_bloquear_mensagem
+
+// Definir ação de timeout
+definir_acao_timeout_automod 60
+
+// Definir ação de alerta
+definir_acao_alerta_canal "id_canal"
+
+// Definir ação customizada
+definir_acao_customizada_automod "callback"
+
+// Adicionar exceções
+adicionar_excecao_automod "id_cargo"
+adicionar_excecao_canal_automod "id_canal"
+```
+
+---
+
+## 🎭 ESTÁGIOS (STAGE CHANNELS)
+
+### Criar e Gerenciar Stage
+
+```cbd
+// Criar stage
+criar_stage "tópico"
+
+// Editar stage
+editar_stage "novo_tópico"
+
+// Finalizar stage
+finalizar_stage
+
+// Deletar stage
+deletar_stage
+
+// Definir privacidade
+definir_stage_publico
+definir_stage_privado
+```
+
+### Participantes do Stage
+
+```cbd
+// Convidar para falar
+convidar_para_falar "id_usuario"
+
+// Mover para palestrante
+mover_para_palestrante "id_usuario"
+
+// Mover para audiência
+mover_para_audiencia "id_usuario"
+
+// Remover palestrante
+remover_palestrante "id_usuario"
+
+// Pedir para falar
+pedir_para_falar_stage
+
+// Cancelar pedido
+cancelar_pedido_falar
+
+// Listar palestrantes
+listar_palestrantes_stage
+
+// Listar audiência
+listar_audiencia_stage
+```
+
+### Instâncias de Stage
+
+```cbd
+// Criar instância
+criar_instancia_stage "tópico" "id_canal"
+
+// Modificar instância
+modificar_instancia_stage "id_instancia" {
+    topic: "novo_tópico",
+    privacyLevel: 2
+}
+
+// Deletar instância
+deletar_instancia_stage "id_instancia"
+```
+
+---
+
+## 🖼️ BANNERS E AVATARES
+
+### Avatar do Bot
+
+```cbd
+// Definir avatar
+definir_avatar_bot "url_imagem"
+
+// Remover avatar
+remover_avatar_bot
+
+// Obter avatar
+obter_avatar_bot
+
+// Avatar com formato
+obter_avatar_formato "png"
+obter_avatar_formato "jpg"
+obter_avatar_formato "webp"
+obter_avatar_formato "gif"
+
+// Avatar com tamanho
+obter_avatar_tamanho 256
+obter_avatar_tamanho 512
+obter_avatar_tamanho 1024
+obter_avatar_tamanho 2048
+```
+
+### Avatar de Usuário
+
+```cbd
+// Obter avatar de usuário
+obter_avatar_usuario "id_usuario"
+
+// Avatar de servidor
+obter_avatar_servidor "id_usuario"
+
+// Avatar com decoração
+obter_avatar_decorado "id_usuario"
+
+// Avatar padrão
+obter_avatar_padrao "id_usuario"
+```
+
+### Banners
+
+```cbd
+// Banner do servidor
+obter_banner_servidor
+
+// Definir banner do servidor
+definir_banner_servidor "url"
+
+// Remover banner
+remover_banner_servidor
+
+// Banner de usuário
+obter_banner_usuario "id_usuario"
+
+// Banner com tamanho
+obter_banner_tamanho 1024
+```
+
+### Ícones e Imagens
+
+```cbd
+// Ícone do servidor
+obter_icone_servidor
+
+// Definir ícone
+definir_icone_servidor "url"
+
+// Splash do servidor
+obter_splash_servidor
+definir_splash_servidor "url"
+
+// Discovery splash
+obter_discovery_splash
+definir_discovery_splash "url"
+
+// Ícone de cargo
+obter_icone_cargo "id_cargo"
+definir_icone_cargo "id_cargo" "url"
+```
+
+---
+
+## 📊 AUDITORIA E LOGS
+
+### Logs de Auditoria
+
+```cbd
+// Buscar logs
+buscar_logs_auditoria 50
+
+// Buscar logs por tipo
+buscar_logs_tipo "MEMBER_BAN_ADD"
+
+// Buscar logs de usuário
+buscar_logs_usuario "id_usuario"
+
+// Buscar logs de ação específica
+buscar_logs_acao "CHANNEL_CREATE"
+
+// Tipos de ação disponíveis:
+// GUILD_UPDATE, CHANNEL_CREATE, CHANNEL_UPDATE, CHANNEL_DELETE,
+// CHANNEL_OVERWRITE_CREATE, CHANNEL_OVERWRITE_UPDATE, CHANNEL_OVERWRITE_DELETE,
+// MEMBER_KICK, MEMBER_PRUNE, MEMBER_BAN_ADD, MEMBER_BAN_REMOVE,
+// MEMBER_UPDATE, MEMBER_ROLE_UPDATE, MEMBER_MOVE, MEMBER_DISCONNECT,
+// BOT_ADD, ROLE_CREATE, ROLE_UPDATE, ROLE_DELETE,
+// INVITE_CREATE, INVITE_UPDATE, INVITE_DELETE,
+// WEBHOOK_CREATE, WEBHOOK_UPDATE, WEBHOOK_DELETE,
+// EMOJI_CREATE, EMOJI_UPDATE, EMOJI_DELETE,
+// MESSAGE_DELETE, MESSAGE_BULK_DELETE, MESSAGE_PIN, MESSAGE_UNPIN,
+// INTEGRATION_CREATE, INTEGRATION_UPDATE, INTEGRATION_DELETE,
+// STAGE_INSTANCE_CREATE, STAGE_INSTANCE_UPDATE, STAGE_INSTANCE_DELETE,
+// STICKER_CREATE, STICKER_UPDATE, STICKER_DELETE,
+// SCHEDULED_EVENT_CREATE, SCHEDULED_EVENT_UPDATE, SCHEDULED_EVENT_DELETE,
+// THREAD_CREATE, THREAD_UPDATE, THREAD_DELETE,
+// AUTO_MODERATION_RULE_CREATE, AUTO_MODERATION_RULE_UPDATE,
+// AUTO_MODERATION_RULE_DELETE, AUTO_MODERATION_BLOCK_MESSAGE
+```
+
+### Sistema de Logs Customizado
+
+```cbd
+// Definir canal de logs
+definir_canal_logs "id_canal"
+
+// Logs de mensagens
+habilitar_log_mensagens
+desabilitar_log_mensagens
+
+// Logs de membros
+habilitar_log_membros
+desabilitar_log_membros
+
+// Logs de servidor
+habilitar_log_servidor
+desabilitar_log_servidor
+
+// Logs de moderação
+habilitar_log_moderacao
+desabilitar_log_moderacao
+
+// Logs de voz
+habilitar_log_voz
+desabilitar_log_voz
+
+// Enviar log customizado
+enviar_log "tipo" "descrição" "detalhes"
+```
+
+---
+
+## 🔔 NOTIFICAÇÕES E STATUS
+
+### Status do Bot
+
+```cbd
+// Definir status online
+definir_status_online
+
+// Definir status ausente
+definir_status_ausente
+
+// Definir status ocupado
+definir_status_ocupado
+
+// Definir status invisível
+definir_status_invisivel
+```
+
+### Atividade do Bot
+
+```cbd
+// Jogando
+definir_atividade_jogando "Nome do Jogo"
+
+// Ouvindo
+definir_atividade_ouvindo "Música"
+
+// Assistindo
+definir_atividade_assistindo "Vídeo"
+
+// Competindo
+definir_atividade_competindo "Torneio"
+
+// Streaming
+definir_atividade_streaming "Stream" "url_twitch"
+
+// Atividade customizada
+definir_atividade_customizada "Texto customizado" "emoji"
+
+// Remover atividade
+remover_atividade
+```
+
+### Presença
+
+```cbd
+// Definir presença completa
+definir_presenca {
+    status: "online",
+    activities: [{
+        name: "com o CBD",
+        type: "PLAYING"
+    }]
+}
+
+// Atualizar presença
+atualizar_presenca "online" "Jogando" "Game"
+
+// Presença AFK
+definir_presenca_afk true
+```
+
+---
+
+## 🎮 INTERAÇÕES AVANÇADAS
+
+### Comandos de Contexto
+
+```cbd
+// Criar comando de mensagem
+criar_comando_contexto_mensagem "nome"
+
+// Criar comando de usuário
+criar_comando_contexto_usuario "nome"
+
+// Responder comando de contexto
+responder_contexto "Resposta"
+```
+
+### Autocomplete
+
+```cbd
+// Responder autocomplete
+responder_autocomplete [
+    {name: "Opção 1", value: "valor1"},
+    {name: "Opção 2", value: "valor2"}
+]
+
+// Autocomplete dinâmico
+autocomplete_dinamico "query" "fonte_dados"
+```
+
+### Defer e Follow-up
+
+```cbd
+// Adiar resposta
+adiar_resposta
+
+// Adiar resposta efêmera
+adiar_resposta_efemera
+
+// Resposta de follow-up
+followup "Mensagem de follow-up"
+
+// Follow-up efêmero
+followup_efemero "Mensagem privada"
+
+// Editar follow-up
+editar_followup "id_mensagem" "Novo texto"
+
+// Deletar follow-up
+deletar_followup "id_mensagem"
+```
+
+---
+
+## 💎 MONETIZAÇÃO E PREMIUM
+
+### SKUs e Assinaturas
+
+```cbd
+// Listar SKUs
+listar_skus
+
+// Criar SKU
+criar_sku "nome" "preco"
+
+// Editar SKU
+editar_sku "id_sku" "novo_nome" "novo_preco"
+
+// Deletar SKU
+deletar_sku "id_sku"
+
+// Verificar assinatura
+verificar_assinatura "id_usuario"
+
+// Listar assinaturas ativas
+listar_assinaturas_ativas
+
+// Cancelar assinatura
+cancelar_assinatura "id_assinatura"
+```
+
+### Nitro e Boosts
+
+```cbd
+// Verificar Nitro
+verificar_nitro "id_usuario"
+
+// Verificar boost
+verificar_boost_servidor
+
+// Listar boosters
+listar_boosters
+
+// Obter nível de boost
+obter_nivel_boost
+
+// Contar boosts
+contar_boosts
+
+// Mensagem de agradecimento a booster
+agradecer_booster "id_usuario"
+```
+
+---
+
+## 🌐 LOCALIZAÇÃO E INTERNACIONALIZAÇÃO
+
+### Idiomas
+
+```cbd
+// Definir idioma do comando
+definir_idioma_comando "pt-BR"
+
+// Adicionar tradução
+adicionar_traducao "en-US" {
+    name: "command",
+    description: "Command description"
+}
+
+// Obter idioma preferido
+obter_idioma_usuario "id_usuario"
+
+// Responder em idioma específico
+responder_idioma "pt-BR" "Mensagem"
+```
+
+---
+
+## 🔍 BUSCA E FILTROS
+
+### Buscar no Servidor
+
+```cbd
+// Buscar membro por nome
+buscar_membro_nome "nome"
+
+// Buscar canal por nome
+buscar_canal_nome "nome"
+
+// Buscar cargo por nome
+buscar_cargo_nome "nome"
+
+// Buscar emoji por nome
+buscar_emoji_nome "nome"
+
+// Buscar com filtros
+buscar_membros_filtro {
+    tem_cargo: "id_cargo",
+    online: true,
+    limite: 50
+}
+```
+
+### Coletar Dados
+
+```cbd
+// Coletar membros
+coletar_membros
+
+// Coletar mensagens
+coletar_mensagens "id_canal" 100
+
+// Coletar reações
+coletar_reacoes "id_mensagem"
+
+// Coletar threads ativas
+coletar_threads_ativas
+
+// Coletar convites
+coletar_convites
+```
+
+---
+
+## ⚙️ CONFIGURAÇÕES AVANÇADAS
+
+### Rate Limiting
+
+```cbd
+// Definir rate limit por usuário
+definir_rate_limit_usuario 5 10
+
+// Rate limit por canal
+definir_rate_limit_canal 10 60
+
+// Rate limit global
+definir_rate_limit_global 100 60
+
+// Verificar rate limit
+verificar_rate_limit "id_usuario"
+```
+
+### Cache
+
+```cbd
+// Limpar cache
+limpar_cache
+
+// Limpar cache de mensagens
+limpar_cache_mensagens
+
+// Limpar cache de membros
+limpar_cache_membros
+
+// Atualizar cache
+atualizar_cache
+
+// Configurar tamanho do cache
+configurar_tamanho_cache 1000
+```
+
+### Sharding
+
+```cbd
+// Obter shard ID
+obter_shard_id
+
+// Broadcast para todos os shards
+broadcast_shards "mensagem"
+
+// Avaliar em todos os shards
+avaliar_shards "codigo"
+
+// Estatísticas de shards
+obter_estatisticas_shards
+```
+
+---
+
+## 📱 MOBILE E NOTIFICAÇÕES
+
+### Notificações Push
+
+```cbd
+// Enviar notificação push
+enviar_notificacao_push "id_usuario" "título" "mensagem"
+
+// Notificação com ação
+enviar_notificacao_acao "título" "mensagem" ["Ação1", "Ação2"]
+
+// Notificação silenciosa
+enviar_notificacao_silenciosa "mensagem"
+```
+
+---
+
+## 🎯 UTILITÁRIOS
+
+### Tempo e Data
+
+```cbd
+// Timestamp Discord
+criar_timestamp
+criar_timestamp_relativo
+criar_timestamp_data_curta
+criar_timestamp_data_longa
+criar_timestamp_hora_curta
+criar_timestamp_hora_longa
+
+// Converter para timestamp
+converter_para_timestamp "2025-12-31"
+
+// Obter data de criação
+obter_data_criacao_conta "id_usuario"
+obter_data_criacao_servidor
+obter_data_criacao_cargo "id_cargo"
+```
+
+### Formatação
+
+```cbd
+// Negrito
+formatar_negrito "texto"
+
+// Itálico
+formatar_italico "texto"
+
+// Sublinhado
+formatar_sublinhado "texto"
+
+// Riscado
+formatar_riscado "texto"
+
+// Código inline
+formatar_codigo "texto"
+
+// Bloco de código
+formatar_bloco_codigo "texto" "linguagem"
+
+// Spoiler
+formatar_spoiler "texto"
+
+// Quote
+formatar_quote "texto"
+
+// Quote em bloco
+formatar_quote_bloco "texto"
+
+// Link mascarado
+formatar_link "texto" "url"
+```
+
+### Menções
+
+```cbd
+// Mencionar usuário
+mencionar_usuario "id"
+
+// Mencionar cargo
+mencionar_cargo "id"
+
+// Mencionar canal
+mencionar_canal "id"
+
+// Mencionar @everyone
+mencionar_everyone
+
+// Mencionar @here
+mencionar_here
+
+// Mencionar slash command
+mencionar_comando "nome" "id"
+```
+
+### Cores
+
+```cbd
+// Converter cor
+converter_cor_hex "#ff0000"
+converter_cor_rgb 255 0 0
+converter_cor_nome "vermelho"
+
+// Cores comuns
+cor_vermelho
+cor_verde
+cor_azul
+cor_amarelo
+cor_laranja
+cor_roxo
+cor_rosa
+cor_preto
+cor_branco
+cor_cinza
+```
+
+---
+
+## 🛠️ DEBUGGING E DESENVOLVIMENTO
+
+### Logs de Desenvolvimento
+
+```cbd
+// Log no console
+log "mensagem"
+
+// Log de erro
+log_erro "mensagem de erro"
+
+// Log de aviso
+log_aviso "mensagem de aviso"
+
+// Log de debug
+log_debug "mensagem detalhada"
+
+// Log com nível
+log_nivel "INFO" "mensagem"
+```
+
+### Testes
+
+```cbd
+// Testar comando
+testar_comando "nome_comando"
+
+// Simular evento
+simular_evento "messageCreate" {dados}
+
+// Benchmark
+iniciar_benchmark
+finalizar_benchmark
+
+// Profile de performance
+iniciar_profile
+finalizar_profile
+``` 
+
+---
+
+Este documento contém TODOS os comandos possíveis do Discord.js traduzidos para a sintaxe CBD, incluindo funcionalidades básicas, avançadas e recursos experimentais. Cada comando foi cuidadosamente traduzido para português mantendo a consistência e facilidade de uso da linguagem CBD.

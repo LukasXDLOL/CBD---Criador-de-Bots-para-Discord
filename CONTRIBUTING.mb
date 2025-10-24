@@ -1,0 +1,345 @@
+# 🤝 Contribuindo para o CBD
+
+Obrigado por considerar contribuir para o CBD! Este documento fornece diretrizes para contribuições.
+
+## 📋 Código de Conduta
+
+- Seja respeitoso e inclusivo
+- Aceite críticas construtivas
+- Foque no que é melhor para a comunidade
+- Mostre empatia com outros membros
+
+## 🚀 Como Contribuir
+
+### 1. Reportar Bugs
+
+Use o GitHub Issues e inclua:
+- Descrição clara do problema
+- Passos para reproduzir
+- Comportamento esperado vs. atual
+- Versão do CBD e Node.js
+- Código .bot que causa o problema
+
+**Template:**
+```
+**Descrição:**
+[Descreva o bug]
+
+**Passos para reproduzir:**
+1. Criar arquivo bot.bot com...
+2. Executar comando...
+3. Ver erro...
+
+**Esperado:**
+[O que deveria acontecer]
+
+**Atual:**
+[O que acontece]
+
+**Ambiente:**
+- CBD: v1.0.0
+- Node.js: v18.0.0
+- OS: Windows/Linux/Mac
+```
+
+### 2. Sugerir Funcionalidades
+
+Abra uma Issue com:
+- Descrição da funcionalidade
+- Caso de uso
+- Exemplo de sintaxe proposta
+- Benefícios para usuários
+
+### 3. Fazer Pull Requests
+
+#### Preparação
+```bash
+# Fork o repositório
+git clone https://github.com/seu-usuario/cbd-discord
+cd cbd-discord
+
+# Crie uma branch
+git checkout -b feature/minha-feature
+
+# Instale dependências
+npm install
+```
+
+#### Desenvolvimento
+```bash
+# Faça suas alterações
+# Teste localmente
+npm test
+
+# Execute exemplos
+node src/cli.js scripts/exemplos/ping.bot --verbose
+```
+
+#### Submissão
+```bash
+# Commit
+git add .
+git commit -m "feat: adiciona nova funcionalidade X"
+
+# Push
+git push origin feature/minha-feature
+
+# Abra PR no GitHub
+```
+
+## 📝 Padrões de Código
+
+### Estilo JavaScript
+
+```javascript
+// ✅ Bom
+async function minhaFuncao(runtime, args) {
+  const { contexto } = runtime;
+  
+  if (!contexto.canal) {
+    throw new Error('Canal não disponível');
+  }
+  
+  await contexto.canal.send('Mensagem');
+}
+
+// ❌ Evitar
+async function minhaFuncao(runtime,args){
+const contexto=runtime.contexto
+if(!contexto.canal) throw new Error('erro')
+await contexto.canal.send("msg")
+}
+```
+
+### Comentários
+
+```javascript
+/**
+ * Descrição da função
+ * @param {Runtime} runtime - Instância do runtime
+ * @param {Array} args - Argumentos da ação
+ * @returns {Promise<void>}
+ */
+async function minhaAcao(runtime, args) {
+  // Comentário explicativo
+  const valor = args[0];
+  
+  // Validação
+  if (!valor) {
+    throw new Error('Valor obrigatório');
+  }
+  
+  // Lógica principal
+  await executar(valor);
+}
+```
+
+### Nomenclatura
+
+```javascript
+// Variáveis e funções: camelCase
+const meuValor = 10;
+function minhaFuncao() {}
+
+// Classes: PascalCase
+class MinhaClasse {}
+
+// Constantes: UPPER_SNAKE_CASE
+const MAX_TENTATIVAS = 3;
+
+// Arquivos: kebab-case
+// criar-canal.js, enviar-mensagem.js
+```
+
+## 🏗️ Estrutura de Arquivos
+
+### Adicionar Nova Ação
+
+**1. Criar arquivo em `src/runtime/actions/`**
+
+```javascript
+// src/runtime/actions/minha-acao.js
+
+/**
+ * AÇÃO: MINHA_ACAO
+ * Descrição do que a ação faz
+ */
+
+async function minhaAcao(runtime, args) {
+  const { contexto } = runtime;
+  
+  // Sua implementação
+  console.log('Executando minha ação');
+}
+
+module.exports = { minhaAcao };
+```
+
+**2. Adicionar token no Lexer**
+
+```javascript
+// src/parser/lexer.js
+
+const TipoToken = {
+  // ... tokens existentes
+  MINHA_ACAO: 'MINHA_ACAO',
+};
+
+const PALAVRAS_CHAVE = {
+  // ... palavras existentes
+  'minha_acao': TipoToken.MINHA_ACAO,
+};
+```
+
+**3. Registrar no Runtime**
+
+```javascript
+// src/runtime/runtime.js
+
+const { minhaAcao } = require('./actions/minha-acao');
+
+registrarAcoes() {
+  return {
+    // ... ações existentes
+    [TipoToken.MINHA_ACAO]: minhaAcao,
+  };
+}
+```
+
+**4. Documentar**
+
+```markdown
+<!-- README.md -->
+
+#### `minha_acao "argumento"`
+Descrição da ação
+
+\`\`\`cbd
+minha_acao "valor"
+\`\`\`
+```
+
+**5. Criar teste**
+
+```cbd
+// scripts/exemplos/teste-minha-acao.bot
+
+quando_iniciar {
+    minha_acao "teste"
+}
+```
+
+## 🧪 Testes
+
+### Testar Manualmente
+
+```bash
+# Executar exemplo
+node src/cli.js scripts/exemplos/ping.bot --verbose
+
+# Testar com token
+DISCORD_TOKEN=seu_token node src/cli.js seu-teste.bot
+```
+
+### Testar Parser
+
+```javascript
+// test-parser.js
+const { Lexer } = require('./src/parser/lexer');
+const { Parser } = require('./src/parser/parser');
+
+const codigo = `
+quando_iniciar {
+    enviar "teste"
+}
+`;
+
+const lexer = new Lexer(codigo);
+const tokens = lexer.tokenizar();
+console.log('Tokens:', tokens);
+
+const parser = new Parser(tokens);
+const ast = parser.parse();
+console.log('AST:', JSON.stringify(ast, null, 2));
+```
+
+## 📚 Documentação
+
+### Comentários no Código
+
+```javascript
+/**
+ * Função que faz X
+ * 
+ * @param {Object} contexto - Contexto de execução
+ * @param {string} mensagem - Mensagem a ser enviada
+ * @returns {Promise<Message>} Mensagem enviada
+ * 
+ * @example
+ * await enviarMensagem(contexto, "Olá!");
+ */
+```
+
+### README
+
+- Adicione novos comandos na seção apropriada
+- Inclua exemplos práticos
+- Mantenha formatação consistente
+
+### CHANGELOG
+
+```markdown
+## [1.1.0] - 2025-XX-XX
+
+### Adicionado
+- Nova ação `minha_acao` para fazer X
+
+### Modificado
+- Melhorado performance do parser
+
+### Corrigido
+- Bug ao processar strings vazias
+```
+
+## 🎯 Prioridades
+
+### Alto Impacto
+- 🐛 Correções de bugs críticos
+- 🔒 Melhorias de segurança
+- 📚 Documentação essencial
+- ⚡ Performance crítica
+
+### Médio Impacto
+- ✨ Novas funcionalidades populares
+- 🎨 Melhorias de UX
+- 🧪 Testes adicionais
+
+### Baixo Impacto
+- 💄 Melhorias visuais
+- 📝 Documentação adicional
+- ♻️ Refatorações não urgentes
+
+## ✅ Checklist para PR
+
+- [ ] Código segue os padrões do projeto
+- [ ] Comentários e documentação adicionados
+- [ ] Testes manuais realizados
+- [ ] README atualizado (se necessário)
+- [ ] Exemplo criado (se nova funcionalidade)
+- [ ] Sem warnings ou erros
+- [ ] Commit messages descritivas
+
+## 💬 Comunicação
+
+- **Issues**: Para bugs e sugestões
+- **Discussions**: Para perguntas e ideias
+- **Discord**: [Link do servidor] (se existir)
+- **Email**: contato@exemplo.com (se aplicável)
+
+## 📜 Licença
+
+Ao contribuir, você concorda que suas contribuições serão licenciadas sob a mesma licença do projeto (MIT).
+
+---
+
+**Obrigado por contribuir para o CBD! 🎉**

@@ -1,0 +1,3 @@
+quando_mensagem "Oi" {
+    enviar "Olá"
+}

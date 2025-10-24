@@ -1,0 +1,743 @@
+# CBD - Criador de Bots para Discord
+
+🤖 **Linguagem interpretada em português para criar bots Discord de forma simples e intuitiva**
+
+CBD é uma linguagem de programação interpretada, executada em Node.js, que permite criar bots completos para o Discord usando sintaxe em português, com comandos fáceis de entender e lógica simples.
+
+## 📋 Índice
+
+- [Características](#-características)
+- [Instalação](#-instalação)
+- [Início Rápido](#-início-rápido)
+- [Sintaxe Básica](#-sintaxe-básica)
+- [Comandos Disponíveis](#-comandos-disponíveis)
+- [Exemplos](#-exemplos)
+- [Arquitetura](#-arquitetura)
+- [Expansão](#-expansão)
+
+## ✨ Características
+
+- **Sintaxe em Português**: Comandos intuitivos como `quando_mensagem`, `enviar`, `criar_canal`
+- **Interpretado**: Não precisa compilar, execute diretamente arquivos `.bot`
+- **Discord.js Completo**: Acesso a todas as funcionalidades do Discord
+- **Armazenamento**: Sistema de persistência de dados em JSON ou memória
+- **Componentes Modernos**: Suporte a embeds, botões, menus e modals
+- **Extensível**: Arquitetura modular para adicionar novos comandos
+- **Fácil de Aprender**: Sintaxe simples, ideal para iniciantes
+
+## 📦 Instalação
+
+### Requisitos
+
+- Node.js 16.0.0 ou superior
+- npm ou yarn
+- Token de bot do Discord
+
+### Passo a Passo
+
+```bash
+# Clone ou baixe o projeto
+git clone https://github.com/LukasXDLOL/CBD---Criador-de-Bots-para-Discord
+cd cbd-discord
+
+# Instale as dependências
+npm install
+
+# Configure o token do bot
+cp .env.example .env
+# Edite .env e adicione seu DISCORD_TOKEN=seu_token_aqui
+
+# Execute um exemplo
+npm run exemplo
+```
+
+### Instalação Global (Opcional)
+
+```bash
+npm install -g .
+# Agora você pode usar 'cbd' em qualquer lugar
+cbd meubot.bot
+```
+
+## 🚀 Início Rápido
+
+### 1. Crie seu primeiro bot
+
+Crie um arquivo `meubot.bot`:
+
+```cbd
+quando_iniciar {
+    enviar_geral "🤖 Bot iniciado!"
+}
+
+quando_mensagem "oi" {
+    enviar "Olá, {usuario}! 👋"
+}
+
+quando_mensagem "ping" {
+    enviar "🏓 Pong!"
+}
+```
+
+### 2. Execute o bot
+
+```bash
+# Usando Node.js
+node src/cli.js meubot.bot
+
+# Ou com CBD instalado globalmente
+cbd meubot.bot
+
+# Com modo verbose
+cbd meubot.bot --verbose
+```
+
+### 3. Configure o token
+
+Você pode passar o token de três formas:
+
+**Opção 1: Arquivo .env** (Recomendado)
+```env
+DISCORD_TOKEN=seu_token_aqui
+```
+
+**Opção 2: Argumento de linha de comando**
+```bash
+cbd meubot.bot --token SEU_TOKEN_AQUI
+```
+
+**Opção 3: Variável de ambiente**
+```bash
+DISCORD_TOKEN=seu_token_aqui cbd meubot.bot
+```
+
+## 📖 Sintaxe Básica
+
+### Estrutura Geral
+
+```cbd
+// Comentários começam com //
+
+quando_evento "parametro" {
+    // Ações aqui
+    acao "argumentos"
+}
+```
+
+### Eventos
+
+#### `quando_iniciar`
+Executado quando o bot inicia
+
+```cbd
+quando_iniciar {
+    enviar_geral "Bot online! ✅"
+}
+```
+
+#### `quando_mensagem`
+Reage a mensagens específicas
+
+```cbd
+quando_mensagem "palavra" {
+    enviar "Resposta"
+}
+```
+
+#### `quando_membro_entrar`
+Quando um membro entra no servidor
+
+```cbd
+quando_membro_entrar {
+    enviar_geral "Bem-vindo {usuario_mencao}! 🎉"
+}
+```
+
+#### `quando_membro_sair`
+Quando um membro sai do servidor
+
+```cbd
+quando_membro_sair {
+    enviar_geral "Tchau {usuario}! 👋"
+}
+```
+
+#### `quando_botao`
+Reage a cliques em botões
+
+```cbd
+quando_botao "id_do_botao" {
+    responder "Botão clicado!"
+}
+```
+
+#### `quando_menu`
+Reage a seleções em menus
+
+```cbd
+quando_menu "id_do_menu" {
+    responder "Opção selecionada!"
+}
+```
+
+#### `quando_reagir`
+Quando alguém reage a uma mensagem
+
+```cbd
+quando_reagir "⭐" {
+    enviar "Obrigado pela reação!"
+}
+```
+
+### Placeholders
+
+Use placeholders para informações dinâmicas:
+
+- `{usuario}` - Nome do usuário
+- `{usuario_id}` - ID do usuário
+- `{usuario_mencao}` - Menção do usuário (@usuário)
+- `{canal}` - Nome do canal
+- `{canal_id}` - ID do canal
+- `{canal_mencao}` - Menção do canal (#canal)
+- `{servidor}` - Nome do servidor
+- `{servidor_id}` - ID do servidor
+- `{membros}` - Número de membros
+- `{mensagem}` - Conteúdo da mensagem
+
+Exemplo:
+```cbd
+quando_mensagem "info" {
+    enviar "Olá {usuario}! Este é o servidor {servidor} com {membros} membros!"
+}
+```
+
+## 📚 Comandos Disponíveis
+
+### 📨 Mensagens
+
+#### `enviar "texto"`
+Envia mensagem no canal atual
+
+```cbd
+enviar "Olá mundo!"
+```
+
+#### `enviar_geral "texto"`
+Envia mensagem no primeiro canal disponível de todos os servidores
+
+```cbd
+enviar_geral "Anúncio importante!"
+```
+
+#### `enviar_privado "texto"`
+Envia mensagem privada (DM) para o usuário
+
+```cbd
+enviar_privado "Esta é uma mensagem privada!"
+```
+
+#### `responder "texto"`
+Responde à mensagem/interação
+
+```cbd
+responder "Respondendo sua mensagem!"
+```
+
+#### `editar "texto"`
+Edita a última mensagem
+
+```cbd
+editar "Mensagem editada!"
+```
+
+#### `deletar`
+Deleta a mensagem
+
+```cbd
+deletar
+```
+
+#### `reagir "emoji"`
+Adiciona reação à mensagem
+
+```cbd
+reagir "👍"
+reagir "❤️"
+```
+
+### ⏱️ Tempo
+
+#### `esperar tempo`
+Pausa a execução
+
+```cbd
+esperar 2s    // 2 segundos
+esperar 5m    // 5 minutos
+esperar 1h    // 1 hora
+esperar 500ms // 500 milissegundos
+```
+
+### 🎨 Embeds
+
+#### `criar_embed "titulo" "descrição" "cor"`
+Cria um embed rico
+
+```cbd
+criar_embed "Título Bonito" "Esta é a descrição" "#ff0000"
+enviar ""
+```
+
+#### `adicionar_campo "nome" "valor" "inline"`
+Adiciona campo ao embed
+
+```cbd
+criar_embed "Informações" "Dados do servidor"
+adicionar_campo "Membros" "100" "true"
+adicionar_campo "Canais" "50" "true"
+enviar ""
+```
+
+### 🔘 Componentes
+
+#### `criar_botao "label" "id" "estilo" "emoji"`
+Cria um botão interativo
+
+```cbd
+criar_botao "Clique Aqui" "btn_1" "Primary" "👆"
+criar_botao "Sucesso" "btn_ok" "Success" "✅"
+criar_botao "Perigo" "btn_del" "Danger" "⚠️"
+enviar ""
+```
+
+Estilos disponíveis: `Primary`, `Secondary`, `Success`, `Danger`, `Link`
+
+#### `criar_menu "id" "placeholder" opcoes`
+Cria menu de seleção
+
+```cbd
+criar_menu "menu_1" "Escolha uma opção" ["Opção 1", "Opção 2", "Opção 3"]
+enviar ""
+```
+
+### 🏗️ Gerenciamento de Canais
+
+#### `criar_canal "nome"`
+Cria canal de texto
+
+```cbd
+criar_canal "novo-canal"
+```
+
+#### `deletar_canal "nome"`
+Deleta um canal
+
+```cbd
+deletar_canal "canal-antigo"
+```
+
+#### `criar_categoria "nome"`
+Cria categoria
+
+```cbd
+criar_categoria "Nova Categoria"
+```
+
+#### `criar_canal_voz "nome" "limite"`
+Cria canal de voz
+
+```cbd
+criar_canal_voz "Sala de Voz" "10"
+```
+
+#### `renomear_canal "novo_nome"`
+Renomeia o canal atual
+
+```cbd
+renomear_canal "canal-renomeado"
+```
+
+#### `definir_topico "tópico"`
+Define tópico do canal
+
+```cbd
+definir_topico "Este é o tópico do canal"
+```
+
+#### `definir_slowmode segundos`
+Define modo lento no canal
+
+```cbd
+definir_slowmode 5
+```
+
+### 👥 Gerenciamento de Cargos
+
+#### `criar_cargo "nome" "cor"`
+Cria um cargo
+
+```cbd
+criar_cargo "VIP" "#FFD700"
+```
+
+#### `dar_cargo "nome"`
+Dá cargo ao usuário
+
+```cbd
+dar_cargo "Membro"
+```
+
+#### `remover_cargo "nome"`
+Remove cargo do usuário
+
+```cbd
+remover_cargo "Visitante"
+```
+
+### 🛡️ Moderação
+
+#### `banir "motivo" dias`
+Bane usuário
+
+```cbd
+banir "Spam" 7
+```
+
+#### `expulsar "motivo"`
+Expulsa usuário
+
+```cbd
+expulsar "Comportamento inadequado"
+```
+
+#### `timeout "duração" "motivo"`
+Coloca usuário em timeout
+
+```cbd
+timeout "10m" "Flood"
+```
+
+#### `mudar_nickname "nome"`
+Altera nickname do usuário
+
+```cbd
+mudar_nickname "NovoNome"
+```
+
+### 💾 Armazenamento
+
+#### `salvar "chave" "valor"`
+Salva dados
+
+```cbd
+salvar "pontos_usuario" "100"
+salvar "nivel" "5"
+```
+
+#### `carregar "chave"`
+Carrega dados salvos
+
+```cbd
+carregar "pontos_usuario"
+```
+
+#### `deletar_dado "chave"`
+Deleta dados salvos
+
+```cbd
+deletar_dado "pontos_usuario"
+```
+
+### 🔢 Variáveis e Controle
+
+#### `definir nome = valor`
+Define variável
+
+```cbd
+definir contador = 0
+definir mensagem = "Olá"
+```
+
+#### `se condição { ... } senao { ... }`
+Condicional
+
+```cbd
+definir pontos = 100
+
+se pontos > 50 {
+    enviar "Você tem muitos pontos!"
+} senao {
+    enviar "Você tem poucos pontos."
+}
+```
+
+#### `enquanto condição { ... }`
+Loop while
+
+```cbd
+definir contador = 0
+
+enquanto contador < 5 {
+    enviar "Contagem: {contador}"
+    definir contador = contador + 1
+    esperar 1s
+}
+```
+
+## 💡 Exemplos
+
+### Bot Simples
+
+```cbd
+quando_iniciar {
+    enviar_geral "🤖 Bot iniciado!"
+}
+
+quando_mensagem "ping" {
+    enviar "🏓 Pong!"
+}
+
+quando_mensagem "ajuda" {
+    criar_embed "📚 Comandos" "Lista de comandos disponíveis" "#5865f2"
+    adicionar_campo "ping" "Responde com Pong" "false"
+    adicionar_campo "ajuda" "Mostra esta mensagem" "false"
+    enviar ""
+}
+```
+
+### Bot de Boas-Vindas
+
+```cbd
+quando_membro_entrar {
+    criar_embed "🎉 Bem-vindo!" "Olá {usuario_mencao}!" "#00ff00"
+    adicionar_campo "👤 Membro" "{membros}" "true"
+    adicionar_campo "📅 Servidor" "{servidor}" "true"
+    enviar_privado ""
+    
+    enviar_geral "Todos deem boas-vindas a {usuario_mencao}! 🎉"
+    dar_cargo "Novato"
+}
+
+quando_membro_sair {
+    enviar_geral "👋 {usuario} saiu do servidor."
+}
+```
+
+### Bot com Botões
+
+```cbd
+quando_mensagem "menu" {
+    criar_embed "📋 Menu Principal" "Escolha uma opção:" "#5865f2"
+    criar_botao "Informações" "btn_info" "Primary" "ℹ️"
+    criar_botao "Ajuda" "btn_help" "Success" "❓"
+    criar_botao "Sair" "btn_exit" "Danger" "🚪"
+    enviar ""
+}
+
+quando_botao "btn_info" {
+    responder "ℹ️ Informações do bot: Versão 1.0"
+}
+
+quando_botao "btn_help" {
+    responder "❓ Precisa de ajuda? Digite !ajuda"
+}
+
+quando_botao "btn_exit" {
+    responder "👋 Até logo!"
+}
+```
+
+### Bot de Tickets
+
+```cbd
+quando_mensagem "!ticket" {
+    criar_canal "ticket-{usuario}"
+    
+    criar_embed "🎫 Ticket Criado" "Seu ticket foi criado com sucesso!" "#00ff00"
+    adicionar_campo "📝 Descrição" "Descreva seu problema aqui" "false"
+    adicionar_campo "⏰ Aguarde" "Um staff irá atendê-lo em breve" "false"
+    enviar ""
+    
+    criar_botao "Fechar Ticket" "btn_close_ticket" "Danger" "🔒"
+    enviar ""
+}
+
+quando_botao "btn_close_ticket" {
+    responder "🔒 Fechando ticket..."
+    esperar 3s
+    deletar_canal
+}
+```
+
+### Bot com Sistema de Níveis
+
+```cbd
+quando_mensagem "!rank" {
+    carregar "xp_{usuario_id}"
+    carregar "nivel_{usuario_id}"
+    
+    criar_embed "📊 Seu Ranking" "{usuario}" "#FFD700"
+    adicionar_campo "⭐ XP" "{xp_{usuario_id}}" "true"
+    adicionar_campo "🏆 Nível" "{nivel_{usuario_id}}" "true"
+    enviar ""
+}
+
+quando_reagir "⭐" {
+    salvar "xp_{usuario_id}" "10"
+    enviar_privado "⭐ +10 XP! Continue assim!"
+}
+```
+
+### Bot de Moderação
+
+```cbd
+quando_mensagem "!limpar" {
+    deletar
+    enviar "🧹 Mensagem limpa!"
+    esperar 2s
+    deletar
+}
+
+quando_mensagem "!aviso" {
+    criar_embed "⚠️ AVISO" "Um aviso foi emitido!" "#ff0000"
+    enviar_geral ""
+    
+    timeout "10m" "Aviso automático"
+    enviar_privado "Você recebeu um aviso e está em timeout por 10 minutos."
+}
+
+quando_mensagem "!ban" {
+    banir "Comportamento inadequado" 7
+    enviar "🔨 Usuário banido!"
+}
+```
+
+## 🏗️ Arquitetura
+
+### Estrutura do Projeto
+
+```
+cbd/
+├── src/
+│   ├── cli.js              # Interface de linha de comando
+│   ├── index.js            # Ponto de entrada principal
+│   ├── parser/
+│   │   ├── lexer.js        # Análise léxica
+│   │   ├── parser.js       # Análise sintática
+│   │   └── ast.js          # Definição da AST
+│   ├── runtime/
+│   │   ├── runtime.js      # Motor de execução
+│   │   └── actions/        # Implementação das ações
+│   │       ├── enviar.js
+│   │       ├── esperar.js
+│   │       ├── criar_canal.js
+│   │       ├── servidor.js
+│   │       └── componentes.js
+│   ├── storage/
+│   │   ├── memoryStore.js  # Armazenamento em memória
+│   │   └── jsonStore.js    # Armazenamento em JSON
+│   └── utils/
+│       └── errors.js       # Gerenciamento de erros
+├── scripts/
+│   └── exemplos/           # Scripts de exemplo
+├── data/                   # Dados persistentes (criado automaticamente)
+├── package.json
+└── README.md
+```
+
+### Fluxo de Execução
+
+1. **Lexer**: Converte código fonte em tokens
+2. **Parser**: Transforma tokens em AST (Abstract Syntax Tree)
+3. **Runtime**: Executa a AST e interage com Discord.js
+
+```
+Código .bot → Lexer → Tokens → Parser → AST → Runtime → Discord
+```
+
+## 🔧 Expansão
+
+### Adicionar Novos Comandos
+
+#### 1. Adicionar token no Lexer
+
+Edite `src/parser/lexer.js`:
+
+```javascript
+const PALAVRAS_CHAVE = {
+  // ... comandos existentes
+  'meu_comando': TipoToken.MEU_COMANDO
+};
+```
+
+#### 2. Criar ação
+
+Crie `src/runtime/actions/meu_comando.js`:
+
+```javascript
+async function meuComando(runtime, args) {
+  const { contexto } = runtime;
+  // Sua lógica aqui
+}
+
+module.exports = { meuComando };
+```
+
+#### 3. Registrar no Runtime
+
+Edite `src/runtime/runtime.js`:
+
+```javascript
+const { meuComando } = require('./actions/meu_comando');
+
+// No método registrarAcoes()
+this.acoes = {
+  // ... ações existentes
+  [TipoToken.MEU_COMANDO]: meuComando
+};
+```
+
+### Exemplos de Extensões
+
+#### Integração com API Externa
+
+```javascript
+async function buscarPiada(runtime, args) {
+  const fetch = require('node-fetch');
+  const resposta = await fetch('https://api.chucknorris.io/jokes/random');
+  const dados = await resposta.json();
+  
+  const { contexto } = runtime;
+  await contexto.canal.send(dados.value);
+}
+```
+
+#### Sistema de Economia
+
+```javascript
+async function adicionarMoedas(runtime, args) {
+  const { contexto } = runtime;
+  const quantidade = parseInt(args[0]) || 0;
+  const userId = contexto.usuario.id;
+  
+  const atual = runtime.store.carregar(`moedas_${userId}`) || 0;
+  const novo = atual + quantidade;
+  
+  runtime.store.salvar(`moedas_${userId}`, novo);
+  await contexto.canal.send(`💰 +${quantidade} moedas! Total: ${novo}`);
+}
+```
+
+## 🎯 Casos de Uso
+
+CBD pode criar bots completos como:
+
+- ✅ Bots de moderação (Dyno, MEE6)
+- ✅ Bots de música (sem streaming, apenas controles)
+- ✅ Sistemas de tickets
+- ✅ Sistemas de economia e níveis
+- ✅ Bots de boas-vindas personalizados
+- ✅ Sistemas de votação e enquetes
+- ✅ Bots de utilidades (lembretes, calculadoras)
+- ✅ Sistemas de verificação
+- ✅ Dashboards de estatísticas
+- ✅ Bots de jogos (RPG, quizzes)
